@@ -1,0 +1,99 @@
+
+[build-system]
+build-backend = "setuptools.build_meta"
+requires = [
+    "wheel",
+    "setuptools",
+    "torch          ~=2.0",
+    "nvidia-cutlass ~=4.2",
+]
+
+[project]
+name = "fused-gatv2"
+version = "0.1.0"
+requires-python = ">=3.12,<4"
+
+dependencies = [
+    "torch          ~=2.0",
+    "nvidia-cutlass ~=4.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest           >=8.0",
+    "pytest-benchmark >=5.2",
+    "setuptools       >=80.9",
+    "pybind11-stubgen >=2.5",
+    "pdflatex         ~=0.1",
+    "ruff             ~=0.14",
+    "torch-geometric  ~=2.7",
+    "numpy            ~=2.4",
+    "jupyter          ~=1.1",
+    "matplotlib       >=3.10.9",
+    "pandas           >=3.0.3",
+    "pyyaml           >=6.0.3",
+    "tqdm             >=4.67.1",
+]
+
+[tool.uv]
+reinstall-package = ["fused-gatv2"]
+python-preference = "only-managed"
+extra-build-variables = { fused-gatv2 = { FUSED_GATV2_NUM_HEADS = "4,8", FUSED_GATV2_HEAD_DIMS = "32,64" } }
+# Build against the same torch that is locked for the venv, since the extension links to its C++ ABI
+extra-build-dependencies = { fused-gatv2 = [{ requirement = "torch", match-runtime = true }] }
+
+# === Ruff ========================================================================================
+
+[tool.ruff]
+line-length = 120
+indent-width = 4
+extend-include = []
+exclude = [
+    "examples/",
+    "notebooks/",
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+]
+
+[tool.ruff.format]
+preview = true
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.ruff.lint]
+exclude = ["src/tests/*"]
+fixable = ["ALL"]
+unfixable = []
+select = [
+    "F",   # Pyflakes
+    #    "D",   # pydocstyle
+    "E",   # Errors
+    "W",   # Warning
+    "TCH", # Typecheck
+    "TID",
+    "SIM",
+]
+ignore = [
+    "E501",  # Line too long
+    "E731",  # Do not assign a lambda expression, use a def
+]

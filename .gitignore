@@ -1,0 +1,40 @@
+.claude
+.benchmarks
+
+# Evaluation reports
+data/
+
+# Jupyter
+.ipynb_checkpoints
+
+# Python virtual environment
+.venv/
+
+# Build artifacts
+src/*.egg-info/
+dist/
+build/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# C extension build artifacts
+*.so
+*.pyd
+*.o
+*.dll
+*.dylib
+*.a
+
+# CMake (for CLion IDE support only)
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+
+# IntelliJ
+.idea
+
+# Generated build files
+**/gatv2_instantiate_generated.inc
